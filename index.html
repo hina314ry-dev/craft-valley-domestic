@@ -834,7 +834,6 @@ footer {
 .contact-form textarea:focus { outline: 2px solid var(--forest); border-color: transparent; }
 .contact-form .btn-primary { border: 0; cursor: pointer; align-self: center; margin-top: 8px; font-family: inherit; }
 .contact-form .btn-primary:disabled { opacity: 0.5; cursor: wait; }
-.contact-hp { position: absolute; left: -9999px; }
 .contact-status { min-height: 1.5em; text-align: center; font-size: 0.84rem; color: rgba(255,255,255,0.8); }
 .contact-status.error { color: #f0a8a0; }
 
@@ -1004,7 +1003,7 @@ footer {
 <section class="cta-strip" id="contact">
   <h2 data-cms="contact_heading">お問い合わせ先</h2>
   <p data-cms="contact_sub">個人・法人問わず、本プロジェクトへご興味をお持ちの方は一度ご連絡いただけますと幸いです。</p>
-  <form class="contact-form" id="contact-form" data-to="hina314@gmail.com" data-thanks="送信しました。お問い合わせありがとうございます。" novalidate>
+  <form class="contact-form" id="contact-form" data-to="hina314@gmail.com" data-thanks="問い合わせが送信されました。" novalidate>
     <label>お問い合わせのタイトル
       <input type="text" name="title" required maxlength="120">
     </label>
@@ -1014,7 +1013,6 @@ footer {
     <label>返信先メールアドレス
       <input type="email" name="email" required autocomplete="email">
     </label>
-    <input type="text" name="_honey" class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn-primary">送信する</button>
     <p class="contact-status" id="contact-status" role="status"></p>
   </form>
@@ -1234,14 +1232,16 @@ fetchFolder('content/news').then(news => {
     const email = String(f.get('email') || '').trim();
     if (!title || !message || !email) return show('すべての項目を入力してください。', true);
     if (!form.querySelector('input[name="email"]').checkValidity()) return show('返信先メールアドレスの形式を確認してください。', true);
-    if (f.get('_honey')) return;
     if (!form.dataset.to) return show('送信先が設定されていません。', true);
 
     btn.disabled = true;
     show('送信しています…');
+    const timer = new AbortController();
+    const timeout = setTimeout(() => timer.abort(), 20000);
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(form.dataset.to)}`, {
         method: 'POST',
+        signal: timer.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           _subject: `【Craft Valley お問い合わせ】${title}`,
@@ -1255,10 +1255,12 @@ fetchFolder('content/news').then(news => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
       form.reset();
-      show(form.dataset.thanks || '送信しました。');
+      show(form.dataset.thanks || '問い合わせが送信されました。');
     } catch (err) {
+      console.error('お問い合わせの送信に失敗しました:', err);
       show('送信できませんでした。時間をおいて再度お試しください。', true);
     } finally {
+      clearTimeout(timeout);
       btn.disabled = false;
     }
   });
