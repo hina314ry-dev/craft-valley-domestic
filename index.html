@@ -598,6 +598,191 @@ footer {
   }
 }
 
+
+/* ============================================
+   v3 ADDITIONS
+   ============================================ */
+.vision-center h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+
+/* 構想（ビジョン） */
+.concept-inner { align-items: start; }
+.concept-text .section-label { margin-bottom: 14px; }
+.concept-text h2 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  margin-bottom: 32px;
+}
+.concept-text p.concept-key {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--forest);
+  line-height: 1.9;
+  border-left: 2px solid var(--forest);
+  padding-left: 20px;
+  margin: 28px 0;
+}
+.concept-img { position: sticky; top: 100px; }
+
+/* 取り組み */
+.works {
+  background: var(--off);
+  padding: var(--gap) 4vw;
+  overflow: hidden;
+}
+.works-head {
+  max-width: var(--col);
+  margin: 0 auto 64px;
+  text-align: center;
+  position: relative;
+}
+.works-bg {
+  font-family: var(--serif);
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  font-weight: 600;
+  color: rgba(58,92,62,0.08);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+.works-head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  margin-top: -0.9em;
+  position: relative;
+}
+.works-lead {
+  margin-top: 20px;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--mid);
+}
+.works-lead strong {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.9em;
+  color: var(--forest);
+  margin: 0 2px;
+  vertical-align: -0.08em;
+}
+.works-list {
+  max-width: var(--col);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vw, 88px);
+}
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+.work:nth-child(even) .work-photo { order: -1; }
+.work-num {
+  font-family: var(--serif);
+  color: var(--forest);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.work-num span { font-size: 2.6rem; font-weight: 300; margin-left: 4px; }
+.work h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.5;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.work p {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 2.0;
+}
+.work-photo {
+  aspect-ratio: 4/3;
+  background: var(--stone);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faint);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+.work-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 連携先 Now Update */
+.now-update {
+  max-width: var(--col);
+  margin: 0 auto;
+  border: 1px dashed var(--border);
+  padding: 56px 24px;
+  text-align: center;
+}
+.now-update-badge {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: 0.12em;
+  color: var(--forest);
+  margin-bottom: 12px;
+}
+.now-update-badge::after {
+  content: '';
+  display: inline-block;
+  width: 0.35em; height: 0.35em;
+  margin-left: 0.4em;
+  border-radius: 50%;
+  background: var(--forest);
+  vertical-align: middle;
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity: 0.15; } }
+.now-update p { font-size: 0.84rem; color: var(--mid); }
+
+/* お問い合わせフォーム */
+.contact-form {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+}
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--pure);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 2px;
+  padding: 12px 14px;
+}
+.contact-form textarea { min-height: 160px; resize: vertical; }
+.contact-form input:focus,
+.contact-form textarea:focus { outline: 2px solid var(--forest); border-color: transparent; }
+.contact-form .btn-primary { border: 0; cursor: pointer; align-self: center; margin-top: 8px; font-family: inherit; }
+.contact-form .btn-primary:disabled { opacity: 0.5; cursor: wait; }
+.contact-hp { position: absolute; left: -9999px; }
+.contact-status { min-height: 1.5em; text-align: center; font-size: 0.84rem; color: rgba(255,255,255,0.8); }
+.contact-status.error { color: #f0a8a0; }
+
+@media (max-width: 900px) {
+  .work { grid-template-columns: 1fr; }
+  .work:nth-child(even) .work-photo { order: 0; }
+  .concept-img { position: static; }
+}
 </style>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
@@ -607,8 +792,9 @@ footer {
 <nav class="nav scrolled" id="nav">
   <div class="nav-logo">Craft Valley</div>
   <ul class="nav-links">
-    <li><a href="#concept">構想</a></li>
     <li><a href="#vision">ビジョン</a></li>
+    <li><a href="#concept">構想</a></li>
+    <li><a href="#works">取り組み</a></li>
     <li><a href="#activities">活動実績</a></li>
     <li><a href="#partners">連携先</a></li>
     <li><a href="#news">お知らせ</a></li>
@@ -623,47 +809,28 @@ footer {
     <!-- 左スライドショー -->
     <div class="vision-photos" id="vpLeft">
       <div class="vp-slide active">
-        <img src="/images/vision1.jpg" alt="飛騨合掌造りの集落">
+        <img src="/images/photo-shirakawa.jpg" alt="飛騨の合掌造りの集落">
       </div>
       <div class="vp-slide">
-        <img src="/images/vision2.jpg" alt="籠編み職人">
+        <img src="/images/photo-potter-wheel.webp" alt="ろくろで大皿を挽く陶芸家">
       </div>
       <div class="vp-slide">
-        <img src="/images/vision3.webp" alt="高岡鋳物職人">
+        <img src="/images/photo-craft-cutting.png" alt="職人の手仕事">
       </div>
     </div>
 
     <!-- 中央テキスト -->
     <div class="vision-center">
       <span class="section-label">Our Vision</span>
-      <h2 id="vision-heading">
-        飛能越には、<br>
-        世界に通用する<br>
-        価値がある。
-      </h2>
-      <p class="vision-p">
-        飛騨の木工、越中の鋳物、能登の漆器。この地域には、数百年かけて磨かれてきた工芸の技と文化が生きています。しかし現状では、若者の流出・販路の不足により、その価値は十分に届いていません。
-      </p>
-      <p class="vision-p">
-        地方から直接世界へ挑戦できる時代が来ました。Craft Valleyは「飛能越から世界へ」をコンセプトに、地域にいながら世界と繋がる仕組みをつくります。
-      </p>
-      <!-- ファウンダー -->
+      <h2 data-cms="vision_heading">飛越能から世界へ</h2>
+      <p data-cms="vision_p1">飛騨の木工、越中・高岡の鋳物、能登の漆器。飛越能には、数百年かけて磨かれてきた技と、それを受け継ぐ人たちがいます。</p>
+      <p data-cms="vision_p2">その価値を、東京を経由せず、この土地から直接世界へ届けたい。職人も、若い作り手も、地域の事業者も、ここにいながら世界に挑戦できる場所を一緒につくりませんか。Craft Valleyは、その仲間を探しています。</p>
+      <!-- メンバー（CMS「メンバー」から表示） -->
       <div class="vision-founders" id="founders">
         <div class="founder">
-          <div class="founder-photo">
-            <!-- <img src="images/member-masumoto.jpg" alt="桝本博之"> -->
-            👤
-          </div>
-          <div class="founder-name">桝本 博之</div>
-          <div class="founder-role">Co-Founder / Producer</div>
-        </div>
-        <div class="founder">
-          <div class="founder-photo">
-            <!-- <img src="images/member-horiguchi.webp" alt="堀口正裕"> -->
-            👤
-          </div>
-          <div class="founder-name">堀口 正裕</div>
-          <div class="founder-role">Co-Founder / Artisan</div>
+          <div class="founder-photo"><img src="/images/member1.webp" alt="桝本博之"></div>
+          <div class="founder-name">桝本博之</div>
+          <div class="founder-role">プロジェクト責任者</div>
         </div>
       </div>
     </div>
@@ -671,40 +838,68 @@ footer {
     <!-- 右スライドショー（1枚ずらして開始） -->
     <div class="vision-photos vision-photos--right" id="vpRight">
       <div class="vp-slide">
-        <img src="/images/vision4.jpg" alt="工芸品・陶器">
+        <img src="/images/photo-bowl.jpg" alt="陶器の片口">
       </div>
       <div class="vp-slide active">
-        <img src="/images/vision5.jpg" alt="七宝焼き">
+        <img src="/images/photo-plate.jpg" alt="青い釉薬の大皿">
       </div>
       <div class="vp-slide">
-        <img src="/images/vision2.jpg" alt="籠編み職人">
+        <img src="/images/photo-potter-carving.png" alt="壺に文様を彫る陶芸家">
       </div>
     </div>
 
   </div>
 </section>
 
-
 <!-- CONCEPT -->
 <section class="concept" id="concept">
   <div class="concept-inner">
     <div class="concept-img">
-      <img id="concept-image" src="/images/vision1.jpg" alt="飛騨合掌造りの集落">
+      <img id="concept-image" src="/images/photo-fair-banner.webp" alt="Craft Valley の活動の様子">
     </div>
     <div class="concept-text">
-      <span class="section-label">Craft Valley 構想とは</span>
-      <h2 id="concept-heading">飛騨・越中・能登から、<br>世界へ。</h2>
-      <p class="concept-p">
-        「飛能越（ひのえつ）」とは、飛騨（岐阜県北部）・越中（富山県）・能登（石川県能登半島）の三地域をひとつのまとまりとして捉えた呼び方です。この地域には、高岡の銅器・鋳物、飛騨の木工・家具、能登の漆器・輪島塗など、数百年にわたって受け継がれてきた工芸の技が今も息づいています。
-      </p>
-      <p class="concept-p">
-        しかし現状では、若者の都市部への流出・国内外の販路不足・世界との接点の少なさにより、地域の価値は十分に届いていません。「挑戦するなら東京へ」という考え方が根強く残っています。
-      </p>
-      <p class="concept-p">
-        Craft Valley（クラフトバレー）は、飛能越地域の工芸・文化・人材を世界市場へつなぐブランドプロジェクトです。ミラノ・パリ・ニューヨークなど海外展示への参加支援、現地バイヤーとのマッチング、国際メディアへの発信を通じて、「地方にいながら世界と戦える」仕組みをつくります。
-      </p>
-      <a href="/vision" class="concept-link">プロジェクトの詳細を読む</a>
+      <span class="section-label" data-cms="concept_label">Craft Valley 構想とは</span>
+      <h2 data-cms="concept_heading">我々のビジョン</h2>
+      <p data-cms="concept_p1">飛騨の木工、越中（高岡）の鋳物、能登の漆器——飛越能が誇る工芸は、いずれも世界に通用する技術と美意識を持っている。しかしその価値は、いまだ十分に世界へ届いていない。</p>
+      <p class="concept-key" data-cms="concept_p2">私たちのビジョンは、「飛越能の工芸・文化・人材が、東京を経由せず直接世界市場と繋がれる仕組みをつくる」ことにある。</p>
+      <p data-cms="concept_p3">地方から世界へ挑戦することは、もはや夢物語ではない。インターネットと国際交流の発達により、産地から直接バイヤーと繋がり、SNSで世界中の消費者に届き、国際展示に参加して現地でブランドを育てることが可能な時代になった。</p>
+      <p data-cms="concept_p4">Craft Valleyは、その可能性を現実のものにするための「仕組み」であり「場」である。飛越能三地域を一つのブランドとして束ね、地域にいながら世界と戦える選択肢を生み出すことで、「挑戦するなら東京へ」という意識を変え、この地域を「挑戦できる場所」として次世代に残すことを目指す。</p>
     </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="works-head">
+    <div class="works-bg" aria-hidden="true">Our Work</div>
+    <h2 data-cms="works_heading">私たちの取り組み</h2>
+    <p class="works-lead"><span data-cms="works_lead">飛越能の価値を世界に発信するための</span><strong id="works-count">3</strong><span data-cms="works_lead_suffix">つの取り組み</span></p>
+  </div>
+  <div class="works-list" id="works-list">
+      <article class="work">
+        <div class="work-text">
+          <p class="work-num">Work<span>01</span></p>
+          <h3>国際展示・海外展開支援</h3>
+          <p>海外フェア・展示会への出展を組織的に行い、現地バイヤーとの商談・メディア露出の機会を地域事業者に提供する。個社では難しい海外参入を、Craft Valleyが束ねる。</p>
+        </div>
+        <div class="work-photo">写真準備中</div>
+      </article>
+      <article class="work">
+        <div class="work-text">
+          <p class="work-num">Work<span>02</span></p>
+          <h3>担い手・企業への挑戦の機会創出</h3>
+          <p>若者や起業家に対して、地域内で起業家育成プログラムや海外研修の機会を提供する。アーティストや地域企業については、海外進出支援を一体的に行い、「地方にいながら世界に出る」選択肢を実質的なものにする。インターンシップ・副業連携を通じた外部人材の流入も同時に促進する。</p>
+        </div>
+        <div class="work-photo">写真準備中</div>
+      </article>
+      <article class="work">
+        <div class="work-text">
+          <p class="work-num">Work<span>03</span></p>
+          <h3>飛越能ブランドの構築と情報発信</h3>
+          <p>三地域を横断する「Craft Valley」ブランドのもと、工芸・文化・自然の魅力を国内外へ一体的に発信する。メディア連携・SNS・国際PRを通じ、飛越能を「知られる地域」へと変えていく。</p>
+        </div>
+        <div class="work-photo">写真準備中</div>
+      </article>
   </div>
 </section>
 
@@ -712,12 +907,11 @@ footer {
 <section class="activities" id="activities">
   <div class="activities-header">
     <span class="section-label" style="margin-bottom:0;">Activities</span>
-    <h2>活動実績</h2>
-    <a href="/activities" class="see-all">すべて見る</a>
+    <h2 data-cms="activities_heading">活動実績</h2>
+    <span></span>
   </div>
-
   <div class="activities-grid" id="activities-grid"></div>
-  <p class="cms-empty" id="activities-empty" hidden>活動実績は準備中です。</p>
+  <p class="cms-empty" id="activities-empty" data-cms="activities_empty" hidden>活動実績は準備中です。</p>
 </section>
 
 <!-- PARTNERS -->
@@ -725,13 +919,14 @@ footer {
   <div class="partners-head">
     <div>
       <span class="section-label" style="margin-bottom:8px;">Partners</span>
-      <h2>連携先・協力機関</h2>
+      <h2 data-cms="partners_heading">連携先・協力機関</h2>
     </div>
-    <p id="partners-lead">行政・商工会・企業・大学など、<br>飛能越を支えるパートナーとともに活動しています。</p>
+    <p data-cms="partners_lead">行政・商工会・企業・大学など、<br>飛越能を支えるパートナーとともに活動しています。</p>
   </div>
-
-  <div class="partners-grid" id="partners-grid">
-    <div class="partner-item partner-item--open"><div class="partner-placeholder">+ 募集中</div><span class="partner-name">パートナー募集</span></div>
+  <div class="partners-grid" id="partners-grid" hidden></div>
+  <div class="now-update" id="partners-empty">
+    <div class="now-update-badge">Now Update</div>
+    <p data-cms="partners_empty">連携先の情報は現在更新中です。</p>
   </div>
 </section>
 
@@ -741,20 +936,32 @@ footer {
     <div class="news-head">
       <div>
         <span class="section-label" style="margin-bottom:8px;">News</span>
-        <h2>お知らせ</h2>
+        <h2 data-cms="news_heading">お知らせ</h2>
       </div>
-      <a href="/news" class="see-all">一覧</a>
     </div>
     <div class="news-list" id="news-list"></div>
-    <p class="cms-empty" id="news-empty" hidden>お知らせは準備中です。</p>
+    <p class="cms-empty" id="news-empty" data-cms="news_empty" hidden>お知らせは準備中です。</p>
   </div>
 </section>
 
-<!-- CTA -->
+<!-- CONTACT -->
 <section class="cta-strip" id="contact">
-  <h2 id="cta-heading">参画・連携のご相談は<br>お気軽にどうぞ。</h2>
-  <p id="cta-sub">行政・企業・メディア・クリエイターの方々からのご連絡をお待ちしています。</p>
-  <a href="mailto:info@craft-valley.jp" class="btn-primary" id="cta-btn">お問い合わせ</a>
+  <h2 data-cms="contact_heading">参画・連携のご相談は<br>お気軽にどうぞ。</h2>
+  <p data-cms="contact_sub">行政・企業・メディア・クリエイターの方々からのご連絡をお待ちしています。</p>
+  <form class="contact-form" id="contact-form" data-to="hina314@gmail.com" data-thanks="送信しました。お問い合わせありがとうございます。" novalidate>
+    <label>お問い合わせのタイトル
+      <input type="text" name="title" required maxlength="120">
+    </label>
+    <label>お問い合わせ内容
+      <textarea name="message" required maxlength="5000"></textarea>
+    </label>
+    <label>返信先メールアドレス
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <input type="text" name="_honey" class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="btn-primary">送信する</button>
+    <p class="contact-status" id="contact-status" role="status"></p>
+  </form>
 </section>
 
 <!-- FOOTER -->
@@ -762,9 +969,9 @@ footer {
   <div class="footer-inner">
     <div>
       <div class="footer-logo">Craft Valley</div>
-      <div class="footer-sub" id="footer-sub">飛騨・越中・能登 地域ブランドプロジェクト</div>
+      <div class="footer-sub" data-cms="footer_sub">飛騨・越中・能登 地域ブランドプロジェクト</div>
     </div>
-    <p class="footer-copy" id="footer-copy">© 2025 Craft Valley. All rights reserved.</p>
+    <p class="footer-copy" data-cms="footer_copyright">© 2025 Craft Valley. All rights reserved.</p>
   </div>
 </footer>
 
@@ -795,6 +1002,7 @@ footer {
 <script>
 // ============================================
 // CMS（Decap CMS）で編集した内容を読み込む
+// ページの文言は data-cms="キー名" の要素に、content/settings/site.json の同じキーが入る
 // ============================================
 const GITHUB = {
   owner: 'hina314ry-dev',
@@ -804,7 +1012,7 @@ const GITHUB = {
   raw: 'https://raw.githubusercontent.com/hina314ry-dev/craft-valley-domestic/main',
 };
 
-const fetchJSON = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+const fetchJSON = url => fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
 
 // フォルダ内のJSONファイル一覧をGitHub APIで取得→内容を取得
 async function fetchFolder(folder) {
@@ -825,37 +1033,15 @@ const multiline = v => esc(v).replace(/\n/g, '<br>');
 // ── サイト文言 ───────────────────────────────────────────────
 fetchJSON(`${GITHUB.raw}/content/settings/site.json`).then(d => {
   if (!d) return;
-  const html = (id, key) => {
-    const el = document.getElementById(id);
-    if (el && d[key]) el.innerHTML = multiline(d[key]);
-  };
-  html('vision-heading', 'vision_heading');
-  html('concept-heading', 'concept_heading');
-  html('partners-lead', 'partners_lead');
-  html('cta-heading', 'cta_heading');
-  html('cta-sub', 'cta_sub');
-  html('footer-sub', 'footer_sub');
-  html('footer-copy', 'footer_copyright');
-  document.querySelectorAll('.vision-p').forEach((p, i) => {
-    if (d['vision_p' + (i + 1)]) p.textContent = d['vision_p' + (i + 1)];
-  });
-  document.querySelectorAll('.concept-p').forEach((p, i) => {
-    if (d['concept_p' + (i + 1)]) p.textContent = d['concept_p' + (i + 1)];
+  document.querySelectorAll('[data-cms]').forEach(el => {
+    const key = el.dataset.cms;
+    if (typeof d[key] === 'string') el.innerHTML = multiline(d[key]);
   });
   const img = document.getElementById('concept-image');
   if (img && d.concept_image) img.src = d.concept_image;
-  const btn = document.getElementById('cta-btn');
-  if (btn && d.cta_email) btn.href = `mailto:${d.cta_email}`;
-
-  const founders = document.getElementById('founders');
-  if (founders && Array.isArray(d.founders) && d.founders.length) {
-    founders.innerHTML = d.founders.map(f => `
-        <div class="founder">
-          <div class="founder-photo">${f.image ? `<img src="${esc(f.image)}" alt="${esc(f.name)}">` : '👤'}</div>
-          <div class="founder-name">${esc(f.name)}</div>
-          <div class="founder-role">${esc(f.role)}</div>
-        </div>`).join('');
-  }
+  const form = document.getElementById('contact-form');
+  if (form && d.contact_to) form.dataset.to = d.contact_to;
+  if (form && d.contact_thanks) form.dataset.thanks = d.contact_thanks;
 });
 
 // ── ビジョン左右の写真 ───────────────────────────────────────
@@ -870,6 +1056,37 @@ fetchJSON(`${GITHUB.raw}/content/settings/slides.json`).then(d => {
         <img src="${esc(s.image)}" alt="${esc(s.alt)}">
       </div>`).join('');
   });
+});
+
+// ── 取り組み ─────────────────────────────────────────────────
+fetchJSON(`${GITHUB.raw}/content/settings/works.json`).then(d => {
+  const list = document.getElementById('works-list');
+  if (!list || !d || !Array.isArray(d.items)) return;
+  document.getElementById('works-count').textContent = d.items.length;
+  list.innerHTML = d.items.map((w, i) => `
+      <article class="work">
+        <div class="work-text">
+          <p class="work-num">Work<span>${String(i + 1).padStart(2, '0')}</span></p>
+          <h3>${esc(w.title)}</h3>
+          <p>${multiline(w.body)}</p>
+        </div>
+        <div class="work-photo">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}">` : '写真準備中'}</div>
+      </article>`).join('');
+});
+
+// ── メンバー ─────────────────────────────────────────────────
+fetchFolder('content/members').then(members => {
+  const box = document.getElementById('founders');
+  if (!box || !members.length) return;
+  const active = members.filter(m => m.active !== false)
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  box.hidden = !active.length;
+  box.innerHTML = active.map(m => `
+        <div class="founder">
+          <div class="founder-photo">${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.title)}">` : '👤'}</div>
+          <div class="founder-name">${esc(m.title)}</div>
+          <div class="founder-role">${esc(m.role)}</div>
+        </div>`).join('');
 });
 
 // ── 活動実績 ─────────────────────────────────────────────────
@@ -891,12 +1108,12 @@ fetchFolder('content/activities').then(acts => {
     </article>`).join('');
 });
 
-// ── 連携先 ───────────────────────────────────────────────────
+// ── 連携先（未登録のあいだは Now Update を表示） ────────────
 fetchFolder('content/partners').then(partners => {
   const grid = document.getElementById('partners-grid');
   if (!grid || !partners.length) return;
   partners.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-  const items = partners.map(p => {
+  grid.innerHTML = partners.map(p => {
     const inner = p.logo
       ? `<img src="${esc(p.logo)}" alt="${esc(p.title)}" style="max-height:40px;width:auto;">`
       : `<div class="partner-placeholder">${esc(p.title)}</div>`;
@@ -904,7 +1121,8 @@ fetchFolder('content/partners').then(partners => {
     const href = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener"` : '';
     return `<${tag} class="partner-item"${href}>${inner}<span class="partner-name">${esc(p.subtitle || '')}</span></${tag}>`;
   }).join('');
-  grid.insertAdjacentHTML('afterbegin', items);
+  grid.hidden = false;
+  document.getElementById('partners-empty').hidden = true;
 });
 
 // ── お知らせ ─────────────────────────────────────────────────
@@ -927,6 +1145,52 @@ fetchFolder('content/news').then(news => {
       </${tag}>`;
   }).join('');
 });
+
+// ── お問い合わせフォーム（FormSubmit 経由でCMS指定のアドレスへ送信） ──
+(function () {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const status = document.getElementById('contact-status');
+  const btn = form.querySelector('button[type="submit"]');
+  const show = (msg, isError) => { status.textContent = msg; status.classList.toggle('error', !!isError); };
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = new FormData(form);
+    const title = String(f.get('title') || '').trim();
+    const message = String(f.get('message') || '').trim();
+    const email = String(f.get('email') || '').trim();
+    if (!title || !message || !email) return show('すべての項目を入力してください。', true);
+    if (!form.querySelector('input[name="email"]').checkValidity()) return show('返信先メールアドレスの形式を確認してください。', true);
+    if (f.get('_honey')) return;
+    if (!form.dataset.to) return show('送信先が設定されていません。', true);
+
+    btn.disabled = true;
+    show('送信しています…');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(form.dataset.to)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `【Craft Valley お問い合わせ】${title}`,
+          _replyto: email,
+          _template: 'table',
+          'タイトル': title,
+          '内容': message,
+          '返信先メールアドレス': email,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
+      form.reset();
+      show(form.dataset.thanks || '送信しました。');
+    } catch (err) {
+      show('送信できませんでした。時間をおいて再度お試しください。', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
 </script>
 
 </body>

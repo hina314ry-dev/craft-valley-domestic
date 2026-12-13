@@ -1,30 +1,30 @@
 {
   "left": [
     {
-      "image": "/images/vision1.jpg",
-      "alt": "飛騨合掌造りの集落"
+      "image": "/images/photo-shirakawa.jpg",
+      "alt": "飛騨の合掌造りの集落"
     },
     {
-      "image": "/images/vision2.jpg",
-      "alt": "籠編み職人"
+      "image": "/images/photo-potter-wheel.webp",
+      "alt": "ろくろで大皿を挽く陶芸家"
     },
     {
-      "image": "/images/vision3.webp",
-      "alt": "高岡鋳物職人"
+      "image": "/images/photo-craft-cutting.png",
+      "alt": "職人の手仕事"
     }
   ],
   "right": [
     {
-      "image": "/images/vision4.jpg",
-      "alt": "工芸品・陶器"
+      "image": "/images/photo-bowl.jpg",
+      "alt": "陶器の片口"
     },
     {
-      "image": "/images/vision5.jpg",
-      "alt": "七宝焼き"
+      "image": "/images/photo-plate.jpg",
+      "alt": "青い釉薬の大皿"
     },
     {
-      "image": "/images/vision2.jpg",
-      "alt": "籠編み職人"
+      "image": "/images/photo-potter-carving.png",
+      "alt": "壺に文様を彫る陶芸家"
     }
   ]
 }

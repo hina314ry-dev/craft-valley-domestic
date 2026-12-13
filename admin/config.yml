@@ -5,37 +5,42 @@ backend:
 media_folder: "images"
 public_folder: "/images"
 
+# 並び順はトップページの上から順
 collections:
 
   - name: "settings"
-    label: "📝 サイト文言設定"
+    label: "📝 トップページ"
     files:
       - name: "site"
-        label: "サイト全体の文言"
+        label: "文言（ビジョン・構想・各見出し・お問い合わせ）"
         file: "content/settings/site.json"
         fields:
-          - { label: "ビジョン見出し（改行可）", name: "vision_heading", widget: "text" }
-          - { label: "ビジョン本文①", name: "vision_p1", widget: "text" }
-          - { label: "ビジョン本文②", name: "vision_p2", widget: "text" }
-          - label: "ファウンダー"
-            name: "founders"
-            widget: "list"
-            summary: "{{fields.name}} ／ {{fields.role}}"
-            fields:
-              - { label: "氏名", name: "name", widget: "string" }
-              - { label: "肩書き", name: "role", widget: "string" }
-              - { label: "写真（未設定なら👤）", name: "image", widget: "image", required: false }
-          - { label: "構想 見出し（改行可）", name: "concept_heading", widget: "text" }
-          - { label: "構想 本文①", name: "concept_p1", widget: "text" }
-          - { label: "構想 本文②", name: "concept_p2", widget: "text" }
-          - { label: "構想 本文③", name: "concept_p3", widget: "text" }
-          - { label: "構想 写真", name: "concept_image", widget: "image" }
-          - { label: "連携先 説明文（改行可）", name: "partners_lead", widget: "text" }
-          - { label: "お問い合わせ 見出し（改行可）", name: "cta_heading", widget: "text" }
-          - { label: "お問い合わせ 説明文", name: "cta_sub", widget: "text" }
-          - { label: "お問い合わせ先メールアドレス", name: "cta_email", widget: "string" }
-          - { label: "フッター サブタイトル", name: "footer_sub", widget: "string" }
-          - { label: "コピーライト", name: "footer_copyright", widget: "string" }
+          - { label: "【ビジョン】キャッチコピー（改行可）", name: "vision_heading", widget: "text" }
+          - { label: "【ビジョン】説明文①", name: "vision_p1", widget: "text" }
+          - { label: "【ビジョン】説明文②", name: "vision_p2", widget: "text" }
+          - { label: "【構想】小見出し", name: "concept_label", widget: "string" }
+          - { label: "【構想】タイトル", name: "concept_heading", widget: "string" }
+          - { label: "【構想】本文①", name: "concept_p1", widget: "text" }
+          - { label: "【構想】本文②（緑の強調文）", name: "concept_p2", widget: "text" }
+          - { label: "【構想】本文③", name: "concept_p3", widget: "text" }
+          - { label: "【構想】本文④", name: "concept_p4", widget: "text" }
+          - { label: "【構想】写真", name: "concept_image", widget: "image" }
+          - { label: "【取り組み】見出し", name: "works_heading", widget: "string" }
+          - { label: "【取り組み】リード文（数字の前）", name: "works_lead", widget: "string" }
+          - { label: "【取り組み】リード文（数字の後）", name: "works_lead_suffix", widget: "string", hint: "数字は登録した取り組みの件数から自動で入ります" }
+          - { label: "【活動実績】見出し", name: "activities_heading", widget: "string" }
+          - { label: "【活動実績】未登録時の文言", name: "activities_empty", widget: "string" }
+          - { label: "【連携先】見出し", name: "partners_heading", widget: "string" }
+          - { label: "【連携先】説明文（改行可）", name: "partners_lead", widget: "text" }
+          - { label: "【連携先】未登録時（Now Update）の文言", name: "partners_empty", widget: "string" }
+          - { label: "【お知らせ】見出し", name: "news_heading", widget: "string" }
+          - { label: "【お知らせ】未登録時の文言", name: "news_empty", widget: "string" }
+          - { label: "【お問い合わせ】見出し（改行可）", name: "contact_heading", widget: "text" }
+          - { label: "【お問い合わせ】説明文", name: "contact_sub", widget: "text" }
+          - { label: "【お問い合わせ】送信先メールアドレス", name: "contact_to", widget: "string", hint: "フォームの内容がこのアドレスに届きます。変更後、最初の1通は確認メールの承認が必要です" }
+          - { label: "【お問い合わせ】送信完了メッセージ", name: "contact_thanks", widget: "string" }
+          - { label: "【フッター】サブタイトル", name: "footer_sub", widget: "string" }
+          - { label: "【フッター】コピーライト", name: "footer_copyright", widget: "string" }
 
       - name: "slides"
         label: "🖼 ビジョン左右の写真"
@@ -54,8 +59,21 @@ collections:
               - { label: "写真", name: "image", widget: "image" }
               - { label: "説明（alt）", name: "alt", widget: "string" }
 
+      - name: "works"
+        label: "🧭 取り組み"
+        file: "content/settings/works.json"
+        fields:
+          - name: "items"
+            label: "取り組み（上から Work01, Work02…）"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "タイトル", name: "title", widget: "string" }
+              - { label: "本文", name: "body", widget: "text" }
+              - { label: "写真（未設定なら「写真準備中」）", name: "image", widget: "image", required: false }
+
   - name: "members"
-    label: "👥 メンバー（現在トップページ非表示）"
+    label: "👥 メンバー（ビジョン欄に表示）"
     folder: "content/members"
     create: true
     format: "json"
@@ -64,14 +82,12 @@ collections:
     fields:
       - { label: "氏名", name: "title", widget: "string" }
       - { label: "役職・肩書き", name: "role", widget: "string" }
-      - { label: "専門・工芸", name: "craft", widget: "string" }
-      - { label: "プロフィール写真", name: "image", widget: "image", required: false }
-      - { label: "紹介文", name: "bio", widget: "text", required: false }
+      - { label: "写真", name: "image", widget: "image", required: false }
       - { label: "表示順（小さい数字が先）", name: "order", widget: "number", default: 99 }
       - { label: "掲載中", name: "active", widget: "boolean", default: true }
 
   - name: "activities"
-    label: "🗂 活動・実績"
+    label: "🗂 活動実績"
     folder: "content/activities"
     create: true
     format: "json"
@@ -80,29 +96,9 @@ collections:
     fields:
       - { label: "タイトル", name: "title", widget: "string" }
       - { label: "時期（例：2025年4月）", name: "date", widget: "string" }
-      - { label: "場所（例：ミラノ）", name: "location", widget: "string", required: false }
-      - { label: "種別", name: "type", widget: "select",
-          options: ["展示会","イベント","連携","メディア掲載"] }
-      - { label: "サムネイル", name: "image", widget: "image", required: false }
-      - { label: "説明文", name: "body", widget: "text" }
-      - { label: "優先して表示（トップには最新3件・1件目が大きく表示）", name: "featured", widget: "boolean", default: false }
-
-  - name: "news"
-    label: "📰 ニュース・記事"
-    folder: "content/news"
-    create: true
-    format: "json"
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{date}} ／ {{title}}"
-    fields:
-      - { label: "タイトル", name: "title", widget: "string" }
-      - { label: "日付", name: "date", widget: "datetime" }
-      - { label: "カテゴリ", name: "category", widget: "select",
-          options: ["展示会","マルシェ","メディア掲載","連携・協定","お知らせ","活動レポート"] }
-      - { label: "サムネイル", name: "image", widget: "image", required: false }
-      - { label: "本文", name: "body", widget: "markdown", required: false }
-      - { label: "リンク先URL（任意）", name: "link", widget: "string", required: false }
-      - { label: "公開", name: "published", widget: "boolean", default: true }
+      - { label: "場所（例：サンフランシスコ）", name: "location", widget: "string", required: false }
+      - { label: "写真", name: "image", widget: "image", required: false }
+      - { label: "優先して表示（トップには3件・1件目が大きく表示）", name: "featured", widget: "boolean", default: false }
 
   - name: "partners"
     label: "🤝 連携先"
@@ -117,3 +113,16 @@ collections:
       - { label: "ロゴ画像（任意）", name: "logo", widget: "image", required: false }
       - { label: "リンク先URL（任意）", name: "url", widget: "string", required: false }
       - { label: "表示順（小さい数字が先）", name: "order", widget: "number", default: 99 }
+
+  - name: "news"
+    label: "📰 お知らせ"
+    folder: "content/news"
+    create: true
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} ／ {{title}}"
+    fields:
+      - { label: "タイトル", name: "title", widget: "string" }
+      - { label: "日付", name: "date", widget: "datetime" }
+      - { label: "リンク先URL（任意）", name: "link", widget: "string", required: false }
+      - { label: "公開", name: "published", widget: "boolean", default: true }
