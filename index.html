@@ -618,6 +618,7 @@ footer {
 }
 .vision-center .section-label { margin-bottom: 16px; }
 .vision-center h2 { margin-bottom: 20px; line-height: 1.4; }
+.vision-center h2 .ph { display: inline-block; }
 .vision-center h2 em.accent {
   font-style: normal;
   font-weight: 400;
@@ -868,7 +869,7 @@ footer {
 
     <!-- 中央テキスト -->
     <div class="vision-center">
-      <h2 data-cms="vision_heading"><em class="accent">“飛越能”</em>から世界へ</h2>
+      <h2 data-cms="vision_heading" data-phrase><span class="ph"><em class="accent">“飛越能”</em>から</span><span class="ph">世界へ</span></h2>
       <p data-cms="vision_p1">飛騨の木工、越中・高岡の鋳物、能登の漆器。飛越能には、豊かな自然と文化に育まれた、世界に通用する工芸があります。同時に、工芸を支え、受け継ぎ、さまざまな分野で新しい挑戦を重ねる人たちがいます。人もまた、この地域の誇りです。</p>
       <p data-cms="vision_p2">飛越能の人・モノが、世界へまっすぐ届いたら、この地域の魅力は、さらに深まっていく。私たちは、地域を思う人たちとともに、挑戦したい人が地域から世界へ羽ばたける未来をつくります。</p>
       <!-- メンバー（CMS「メンバー」から表示） -->
@@ -1074,13 +1075,27 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
 const multiline = v => esc(v).replace(/\n/g, '<br>');
 // “ ”で囲んだ語を強調表示（例：“飛越能”から世界へ）
 const accent = v => multiline(v).replace(/“([^”]+)”/g, '<em class="accent">“$1”</em>');
+// 見出しを「文節」単位で折り返す（例：“飛越能”から｜世界へ）。ひらがな・閉じ括弧の後で区切る
+const phrases = v => String(v).split('\n').map(line => {
+  const chunks = [];
+  let cur = '';
+  for (const ch of line) {
+    const prev = cur.slice(-1);
+    const startsNew = cur && /[\p{Script=Han}\p{Script=Katakana}A-Za-z0-9“「『（]/u.test(ch)
+      && /[\p{Script=Hiragana}、。！？]/u.test(prev);
+    if (startsNew) { chunks.push(cur); cur = ''; }
+    cur += ch;
+  }
+  if (cur) chunks.push(cur);
+  return chunks.map(c => `<span class="ph">${accent(c)}</span>`).join('');
+}).join('<br>');
 
 // ── サイト文言 ───────────────────────────────────────────────
 fetchJSON(`${GITHUB.raw}/content/settings/site.json`).then(d => {
   if (!d) return;
   document.querySelectorAll('[data-cms]').forEach(el => {
     const key = el.dataset.cms;
-    if (typeof d[key] === 'string') el.innerHTML = accent(d[key]);
+    if (typeof d[key] === 'string') el.innerHTML = 'phrase' in el.dataset ? phrases(d[key]) : accent(d[key]);
   });
   const img = document.getElementById('concept-image');
   if (img && d.concept_image) img.src = d.concept_image;
