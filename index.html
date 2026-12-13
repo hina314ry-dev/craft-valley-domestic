@@ -488,6 +488,7 @@ footer {
   }
   .vision-photos {
     height: 260px;
+    min-height: 0;
   }
   .vision-photos:first-child::after,
   .vision-photos:last-child::before { display: none; }
@@ -603,6 +604,49 @@ footer {
    v3 ADDITIONS
    ============================================ */
 .vision-center h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+
+/* 冒頭：写真の高さをメッセージに合わせる */
+.vision-stage { align-items: stretch; }
+.vision-photos { height: auto; min-height: 420px; }
+.vision-center {
+  padding: 8px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vision-center .section-label { margin-bottom: 16px; }
+.vision-center h2 { margin-bottom: 20px; line-height: 1.4; }
+.vision-center h2 em.accent {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--forest);
+  font-size: 1.12em;
+}
+.vision-center p { font-size: 0.84rem; line-height: 1.9; margin-bottom: 10px; }
+.vision-founders {
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.founder {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 18px;
+  text-align: left;
+}
+.founder-photo {
+  grid-row: 1 / span 2;
+  width: 112px;
+  height: 112px;
+  margin: 0;
+}
+.founder-name { font-size: 1.05rem; align-self: end; }
+.founder-role { align-self: start; }
+@media (max-width: 900px) {
+  .vision-photos { height: 260px; min-height: 0; }
+  .vision-center { padding: 36px 6vw 8px; }
+  .vision-center h2 { font-size: clamp(1.6rem, 7.4vw, 2rem); word-break: keep-all; }
+  .founder-photo { width: 96px; height: 96px; }
+}
 
 /* 構想（ビジョン） */
 .concept-inner { align-items: start; }
@@ -822,7 +866,7 @@ footer {
     <!-- 中央テキスト -->
     <div class="vision-center">
       <span class="section-label">Our Vision</span>
-      <h2 data-cms="vision_heading">飛越能から世界へ</h2>
+      <h2 data-cms="vision_heading"><em class="accent">“飛越能”</em>から世界へ</h2>
       <p data-cms="vision_p1">飛騨の木工、越中・高岡の鋳物、能登の漆器。飛越能には、数百年かけて磨かれてきた技と、それを受け継ぐ人たちがいます。</p>
       <p data-cms="vision_p2">その価値を、東京を経由せず、この土地から直接世界へ届けたい。職人も、若い作り手も、地域の事業者も、ここにいながら世界に挑戦できる場所を一緒につくりませんか。Craft Valleyは、その仲間を探しています。</p>
       <!-- メンバー（CMS「メンバー」から表示） -->
@@ -1029,13 +1073,15 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // 改行を<br>にして表示
 const multiline = v => esc(v).replace(/\n/g, '<br>');
+// “ ”で囲んだ語を強調表示（例：“飛越能”から世界へ）
+const accent = v => multiline(v).replace(/“([^”]+)”/g, '<em class="accent">“$1”</em>');
 
 // ── サイト文言 ───────────────────────────────────────────────
 fetchJSON(`${GITHUB.raw}/content/settings/site.json`).then(d => {
   if (!d) return;
   document.querySelectorAll('[data-cms]').forEach(el => {
     const key = el.dataset.cms;
-    if (typeof d[key] === 'string') el.innerHTML = multiline(d[key]);
+    if (typeof d[key] === 'string') el.innerHTML = accent(d[key]);
   });
   const img = document.getElementById('concept-image');
   if (img && d.concept_image) img.src = d.concept_image;
