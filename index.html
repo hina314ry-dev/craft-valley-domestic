@@ -348,12 +348,14 @@ a { color: inherit; text-decoration: none; }
   font-weight: 300;
   font-size: clamp(1.3rem, 2.2vw, 1.9rem);
 }
-.partners-head p {
-  font-size: 0.82rem;
+.partners-lead {
+  max-width: var(--col);
+  margin: -24px auto 40px;
+  font-size: 0.88rem;
   color: var(--mid);
-  max-width: 300px;
-  text-align: right;
+  line-height: 1.9;
 }
+.partners-lead:empty { display: none; }
 
 .partners-grid {
   max-width: var(--col);
@@ -962,8 +964,8 @@ footer {
       <span class="section-label" style="margin-bottom:8px;">Partners</span>
       <h2 data-cms="partners_heading">連携先・協力機関</h2>
     </div>
-    <p data-cms="partners_lead">行政・商工会・企業・大学など、<br>飛越能を支えるパートナーとともに活動しています。</p>
   </div>
+  <p class="partners-lead" data-cms="partners_lead"></p>
   <div class="partners-grid" id="partners-grid" hidden></div>
   <div class="now-update" id="partners-empty">
     <div class="now-update-badge">Now Update</div>

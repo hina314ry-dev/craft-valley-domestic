@@ -28,7 +28,7 @@ collections:
           - { label: "【活動実績】見出し", name: "activities_heading", widget: "string" }
           - { label: "【活動実績】未登録時の文言", name: "activities_empty", widget: "string" }
           - { label: "【連携先】見出し", name: "partners_heading", widget: "string" }
-          - { label: "【連携先】説明文（改行可）", name: "partners_lead", widget: "text" }
+          - { label: "【連携先】説明文（改行可・空欄なら非表示）", name: "partners_lead", widget: "text", required: false }
           - { label: "【連携先】未登録時（Now Update）の文言", name: "partners_empty", widget: "string" }
           - { label: "【お知らせ】見出し", name: "news_heading", widget: "string" }
           - { label: "【お知らせ】未登録時の文言", name: "news_empty", widget: "string" }
