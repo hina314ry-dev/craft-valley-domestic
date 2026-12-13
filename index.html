@@ -756,6 +756,8 @@ footer {
   letter-spacing: 0.1em;
 }
 .work-photo img { width: 100%; height: 100%; object-fit: cover; }
+.work-photo.has-img { aspect-ratio: auto; background: none; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.work-photo.has-img img { height: auto; display: block; }
 
 /* 連携先 Now Update */
 .now-update {
@@ -866,8 +868,8 @@ footer {
     <!-- 中央テキスト -->
     <div class="vision-center">
       <h2 data-cms="vision_heading"><em class="accent">“飛越能”</em>から世界へ</h2>
-      <p data-cms="vision_p1">飛騨の木工、越中・高岡の鋳物、能登の漆器。飛越能には、数百年かけて磨かれてきた技と、それを受け継ぐ人たちがいます。</p>
-      <p data-cms="vision_p2">その価値を、東京を経由せず、この土地から直接世界へ届けたい。職人も、若い作り手も、地域の事業者も、ここにいながら世界に挑戦できる場所を一緒につくりませんか。Craft Valleyは、その仲間を探しています。</p>
+      <p data-cms="vision_p1">飛騨の木工、越中・高岡の鋳物、能登の漆器。飛越能には、豊かな自然と文化に育まれた、世界に通用する工芸があります。同時に、工芸を支え、受け継ぎ、さまざまな分野で新しい挑戦を重ねる人たちがいます。人もまた、この地域の誇りです。</p>
+      <p data-cms="vision_p2">飛越能の人・モノが、世界へまっすぐ届いたら、この地域の魅力は、さらに深まっていく。私たちは、地域を思う人たちとともに、挑戦したい人が地域から世界へ羽ばたける未来をつくります。</p>
       <!-- メンバー（CMS「メンバー」から表示） -->
       <div class="vision-founders" id="founders">
         <div class="founder">
@@ -902,10 +904,8 @@ footer {
     </div>
     <div class="concept-text">
       <h2 data-cms="concept_heading">Craft Valley 構想とは</h2>
-      <p data-cms="concept_p1">飛騨の木工、越中（高岡）の鋳物、能登の漆器——飛越能が誇る工芸は、いずれも世界に通用する技術と美意識を持っている。しかしその価値は、いまだ十分に世界へ届いていない。</p>
-      <p class="concept-key" data-cms="concept_p2">私たちのビジョンは、「飛越能の工芸・文化・人材が、東京を経由せず直接世界市場と繋がれる仕組みをつくる」ことにある。</p>
-      <p data-cms="concept_p3">地方から世界へ挑戦することは、もはや夢物語ではない。インターネットと国際交流の発達により、産地から直接バイヤーと繋がり、SNSで世界中の消費者に届き、国際展示に参加して現地でブランドを育てることが可能な時代になった。</p>
-      <p data-cms="concept_p4">Craft Valleyは、その可能性を現実のものにするための「仕組み」であり「場」である。飛越能三地域を一つのブランドとして束ね、地域にいながら世界と戦える選択肢を生み出すことで、「挑戦するなら東京へ」という意識を変え、この地域を「挑戦できる場所」として次世代に残すことを目指す。</p>
+      <p data-cms="concept_p1">Craft Valleyは、飛騨・越中・能登の三地域を一つのブランドとして束ね、飛越能の魅力を世界へ直接届けるための「場」であり「仕組み」です。三地域が一体となることで、一つの地域では出しきれない発信力と存在感をつくります。</p>
+      <p data-cms="concept_p2">海外への出展や販路開拓、挑戦する人の育成・支援、ブランドとしての発信を通じて、職人、起業家、地域の事業者が、地域から世界へ挑戦できる環境を整えていきます。</p>
     </div>
   </div>
 </section>
@@ -922,25 +922,25 @@ footer {
         <div class="work-text">
           <p class="work-num">Work<span>01</span></p>
           <h3>国際展示・海外展開支援</h3>
-          <p>海外フェア・展示会への出展を組織的に行い、現地バイヤーとの商談・メディア露出の機会を地域事業者に提供する。個社では難しい海外参入を、Craft Valleyが束ねる。</p>
+          <p>海外フェア・展示会への出展を組織的に行い、現地バイヤーとの商談やメディア露出の機会を地域事業者に提供します。個社では難しい海外参入を、Craft Valleyが束ねて後押しします。</p>
         </div>
-        <div class="work-photo">写真準備中</div>
+        <div class="work-photo has-img"><img src="/images/photo-fair-shop.jpg" alt="国際展示・海外展開支援" loading="lazy"></div>
       </article>
       <article class="work">
         <div class="work-text">
           <p class="work-num">Work<span>02</span></p>
           <h3>担い手・企業への挑戦の機会創出</h3>
-          <p>若者や起業家に対して、地域内で起業家育成プログラムや海外研修の機会を提供する。アーティストや地域企業については、海外進出支援を一体的に行い、「地方にいながら世界に出る」選択肢を実質的なものにする。インターンシップ・副業連携を通じた外部人材の流入も同時に促進する。</p>
+          <p>若者や起業家に向けて、地域内での起業家育成プログラムや海外研修の機会を提供します。アーティストや地域企業には海外進出支援を一体的に行い、「地方にいながら世界に出る」選択肢を実質的なものにします。インターンシップや副業連携を通じて、外部人材の流入も同時に促進します。</p>
         </div>
-        <div class="work-photo">写真準備中</div>
+        <div class="work-photo has-img"><img src="/images/photo-work-workshop.jpg" alt="担い手・企業への挑戦の機会創出" loading="lazy"></div>
       </article>
       <article class="work">
         <div class="work-text">
           <p class="work-num">Work<span>03</span></p>
           <h3>飛越能ブランドの構築と情報発信</h3>
-          <p>三地域を横断する「Craft Valley」ブランドのもと、工芸・文化・自然の魅力を国内外へ一体的に発信する。メディア連携・SNS・国際PRを通じ、飛越能を「知られる地域」へと変えていく。</p>
+          <p>三地域を横断する「Craft Valley」ブランドのもと、工芸・文化・自然の魅力を国内外へ一体的に発信します。メディア連携・SNS・国際PRを通じて、飛越能を「知られる地域」へと変えていきます。</p>
         </div>
-        <div class="work-photo">写真準備中</div>
+        <div class="work-photo has-img"><img src="/images/photo-work-brand.webp" alt="飛越能ブランドの構築と情報発信" loading="lazy"></div>
       </article>
   </div>
 </section>
@@ -1114,7 +1114,7 @@ fetchJSON(`${GITHUB.raw}/content/settings/works.json`).then(d => {
           <h3>${esc(w.title)}</h3>
           <p>${multiline(w.body)}</p>
         </div>
-        <div class="work-photo">${w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}">` : '写真準備中'}</div>
+        ${w.image ? `<div class="work-photo has-img"><img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy"></div>` : '<div class="work-photo">写真準備中</div>'}
       </article>`).join('');
 });
 
