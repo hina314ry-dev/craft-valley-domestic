@@ -18,8 +18,7 @@ collections:
           - { label: "【ビジョン】キャッチコピー（改行可）", name: "vision_heading", widget: "text", hint: "“ ”（全角の二重かぎ）で囲んだ語は緑色で強調されます" }
           - { label: "【ビジョン】説明文①", name: "vision_p1", widget: "text" }
           - { label: "【ビジョン】説明文②", name: "vision_p2", widget: "text" }
-          - { label: "【構想】小見出し", name: "concept_label", widget: "string" }
-          - { label: "【構想】タイトル", name: "concept_heading", widget: "string" }
+          - { label: "【構想】見出し", name: "concept_heading", widget: "string" }
           - { label: "【構想】本文①", name: "concept_p1", widget: "text" }
           - { label: "【構想】本文②（緑の強調文）", name: "concept_p2", widget: "text" }
           - { label: "【構想】本文③", name: "concept_p3", widget: "text" }
